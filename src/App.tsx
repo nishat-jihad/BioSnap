@@ -3,7 +3,7 @@ import { onAuthStateChanged, User } from 'firebase/auth';
 import { doc, onSnapshot, enableIndexedDbPersistence } from 'firebase/firestore';
 import { auth, db } from './lib/firebase';
 import { UserProfile } from './types';
-import Home from './components/Home';        // ← NEW
+import Home from './components/Home';
 import Landing from './components/Landing';
 import Dashboard from './components/Dashboard';
 import Onboarding from './components/Onboarding';
@@ -12,6 +12,7 @@ import AboutMe from './components/AboutMe';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, X } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
+import BiosnapAI from './components/BiosnapAI'; // ← ADDED
 
 if (typeof window !== "undefined") {
   enableIndexedDbPersistence(db).catch(() => {});
@@ -24,13 +25,11 @@ export default function App() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [showContact, setShowContact] = useState(false);
   const [showAboutMe, setShowAboutMe] = useState(false);
-  // ── NEW: controls whether to show the home/marketing page ──
   const [showHome, setShowHome] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
-      // If user is already signed in, skip the home page entirely
       if (currentUser) {
         setShowHome(false);
         const unsubscribeProfile = onSnapshot(doc(db, 'users', currentUser.uid), (docSnap) => {
@@ -62,15 +61,12 @@ export default function App() {
     </div>
   );
 
-  /** Decide which main content to render */
   const renderMain = () => {
-    // Signed-in states (home page is irrelevant)
     if (user) {
       return !profile
         ? <Onboarding user={user} />
         : <Dashboard user={user} profile={profile} />;
     }
-    // Not signed-in: show home OR sign-in
     if (showHome) {
       return <Home onGetStarted={() => setShowHome(false)} />;
     }
@@ -102,7 +98,7 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {/* ── Footer (unchanged) ── */}
+      {/* Footer */}
       <footer className="mt-auto py-10 bg-zinc-900 text-zinc-400 border-t border-white/5">
         <div className="container mx-auto px-6 flex flex-col md:flex-row items-center md:items-start gap-8">
           <div className="flex flex-col items-center md:items-start gap-3 md:w-1/2">
@@ -140,7 +136,7 @@ export default function App() {
         </div>
       </footer>
 
-      {/* ── Contact Modal (unchanged) ── */}
+      {/* Contact Modal */}
       <AnimatePresence>
         {showContact && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -158,10 +154,13 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* ── About Me Modal (unchanged) ── */}
+      {/* About Me Modal */}
       <AnimatePresence>
         {showAboutMe && <AboutMe onClose={() => setShowAboutMe(false)} />}
       </AnimatePresence>
+
+      {/* BIOSNAP AI ← ADDED */}
+      <BiosnapAI />
     </div>
   );
 }
