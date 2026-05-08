@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import React, { useState, useEffect } from 'react';
+import { signInWithRedirect, signInWithEmailAndPassword, createUserWithEmailAndPassword, getRedirectResult } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
 import { motion } from 'motion/react';
 import { Mail, Lock, ArrowRight, Chrome } from 'lucide-react';
@@ -9,9 +9,15 @@ export default function Landing() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    getRedirectResult(auth).catch((err: any) => {
+      if (err?.message) setError(err.message);
+    });
+  }, []);
+
   const handleGoogleSignIn = async () => {
     try {
-      await signInWithPopup(auth, googleProvider);
+      await signInWithRedirect(auth, googleProvider);
     } catch (err: any) {
       setError(err.message);
     }
@@ -21,11 +27,9 @@ export default function Landing() {
     e.preventDefault();
     setError('');
     try {
-      // Try to create account first
       try {
         await createUserWithEmailAndPassword(auth, email, password);
       } catch (err: any) {
-        // If user exists, try to sign in
         if (err.code === 'auth/email-already-in-use') {
           await signInWithEmailAndPassword(auth, email, password);
         } else {
@@ -57,7 +61,6 @@ export default function Landing() {
       </div>
 
       <div className="glass-card p-10 rounded-[2.5rem] shadow-2xl shadow-brand-primary/10">
-        {/* ✅ Neumorphic Google Button */}
         <button
           onClick={handleGoogleSignIn}
           className="w-full flex items-center justify-center gap-3 py-4 px-4 font-bold mb-8 neu-google-btn"
@@ -78,7 +81,6 @@ export default function Landing() {
         <form onSubmit={handleEmailAuth} className="space-y-5">
           <div className="space-y-2">
             <label className="text-xs font-black uppercase tracking-widest text-zinc-400 ml-2">Email</label>
-            {/* ✅ Neumorphic Email Input (search bar style) */}
             <div className="relative">
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-primary z-10" size={20} />
               <input
@@ -94,7 +96,6 @@ export default function Landing() {
 
           <div className="space-y-2">
             <label className="text-xs font-black uppercase tracking-widest text-zinc-400 ml-2">Password</label>
-            {/* ✅ Neumorphic Password Input (search bar style) */}
             <div className="relative">
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-secondary z-10" size={20} />
               <input
@@ -118,7 +119,6 @@ export default function Landing() {
             </motion.p>
           )}
 
-          {/* ✅ Neumorphic Get Started Button */}
           <button
             type="submit"
             className="w-full py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-3 transition-all neu-primary-btn"
