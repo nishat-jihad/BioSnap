@@ -12,7 +12,6 @@ import AboutMe from './components/AboutMe';
 import { motion, AnimatePresence } from 'motion/react';
 import { Mail, X } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
-import BiosnapAI from './components/BiosnapAI'; // ← ADDED
 
 if (typeof window !== "undefined") {
   enableIndexedDbPersistence(db).catch(() => {});
@@ -158,9 +157,6 @@ export default function App() {
       <AnimatePresence>
         {showAboutMe && <AboutMe onClose={() => setShowAboutMe(false)} />}
       </AnimatePresence>
-
-      {/* BIOSNAP AI ← ADDED */}
-      <BiosnapAI />
     </div>
   );
 }
