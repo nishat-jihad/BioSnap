@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { signInWithRedirect, signInWithEmailAndPassword, createUserWithEmailAndPassword, getRedirectResult } from 'firebase/auth';
+import { signInWithRedirect, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, getRedirectResult } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
 import { motion } from 'motion/react';
 import { Mail, Lock, ArrowRight, Chrome } from 'lucide-react';
+
+const isWebView = () => {
+  const ua = navigator.userAgent.toLowerCase();
+  return ua.includes('wv') || ua.includes('webview') || (ua.includes('android') && ua.includes('version/'));
+};
 
 export default function Landing() {
   const [email, setEmail] = useState('');
@@ -17,7 +22,11 @@ export default function Landing() {
 
   const handleGoogleSignIn = async () => {
     try {
-      await signInWithRedirect(auth, googleProvider);
+      if (isWebView()) {
+        await signInWithRedirect(auth, googleProvider);
+      } else {
+        await signInWithPopup(auth, googleProvider);
+      }
     } catch (err: any) {
       setError(err.message);
     }
