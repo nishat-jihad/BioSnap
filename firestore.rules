@@ -12,6 +12,7 @@ service cloud.firestore {
     //   - email: string (required)
     //   - links: array of objects (optional)
     //   - playlists: array of objects (optional)
+    //   - notes: array of objects (optional) — { id, title, subtitle?, content, pinned, createdAt }
     // ===============================================================
 
     // Helper Functions
