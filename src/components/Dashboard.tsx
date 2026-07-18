@@ -2,18 +2,20 @@ import React, { useState, useEffect } from 'react';
 import { User } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
-import { UserProfile, LinkItem, Playlist } from '../types';
+import { UserProfile, LinkItem, Playlist, NoteItem } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, FolderPlus, Search } from 'lucide-react';
-import LinkRow from './LinkRow';
+import { Plus, FolderPlus, Search, StickyNote } from 'lucide-react';
+import LinkCard from './LinkCard';
+import NoteRow from './NoteRow';
 import PlaylistRow from './PlaylistRow';
 
 const LINKS_PER_PAGE = 8;
 
 export default function Dashboard({ user, profile }: { user: User; profile: UserProfile }) {
-  const [activeForm, setActiveForm] = useState<'link' | 'playlist' | null>(null);
+  const [activeForm, setActiveForm] = useState<'link' | 'playlist' | 'note' | null>(null);
   const [newLink, setNewLink] = useState({ title: '', subtitle: '', url: '' });
   const [newPlaylistName, setNewPlaylistName] = useState('');
+  const [newNote, setNewNote] = useState({ title: '', subtitle: '', content: '' });
   const [searchQuery, setSearchQuery] = useState('');
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
@@ -60,6 +62,28 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
     setNewPlaylistName('');
     setActiveForm(null);
   };
+
+  const handleAddNote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newNote.title.trim() || !newNote.content.trim()) return;
+    const note: NoteItem = {
+      id: crypto.randomUUID(),
+      title: newNote.title.trim(),
+      subtitle: newNote.subtitle.trim(),
+      content: newNote.content.trim(),
+      pinned: false,
+      createdAt: Date.now(),
+    };
+    const allNotes = [...(profile.notes || []), note];
+    await updateDoc(doc(db, 'users', user.uid), { notes: allNotes });
+    showToast('Note saved!', 'success');
+    setNewNote({ title: '', subtitle: '', content: '' });
+    setActiveForm(null);
+  };
+
+  const allNotes = [...(profile.notes || [])].sort((a, b) =>
+    a.pinned === b.pinned ? 0 : a.pinned ? -1 : 1
+  );
 
   const allLinks = [...(profile.links || [])].sort((a, b) =>
     a.pinned === b.pinned ? 0 : a.pinned ? -1 : 1
@@ -121,8 +145,8 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
         )}
       </AnimatePresence>
 
-      {/* Add URL + New Playlist */}
-      <div className="flex gap-4">
+      {/* Add URL + New Playlist + Add Note */}
+      <div className="flex flex-wrap gap-4">
         <button onClick={() => setActiveForm(activeForm === 'link' ? null : 'link')}
           className={`add-url-btn flex-1 py-5 text-lg ${activeForm === 'link' ? 'active' : ''}`}>
           <Plus size={24} /> Add URL
@@ -130,6 +154,10 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
         <button onClick={() => setActiveForm(activeForm === 'playlist' ? null : 'playlist')}
           className={`playlist-btn px-8 py-5 text-lg ${activeForm === 'playlist' ? 'active' : ''}`}>
           <FolderPlus size={24} className="text-orange-500" /> New Playlist
+        </button>
+        <button onClick={() => setActiveForm(activeForm === 'note' ? null : 'note')}
+          className={`playlist-btn px-8 py-5 text-lg ${activeForm === 'note' ? 'active' : ''}`}>
+          <StickyNote size={24} className="text-indigo-500" /> Add Note
         </button>
       </div>
 
@@ -162,6 +190,22 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
             </div>
           </motion.form>
         )}
+        {activeForm === 'note' && (
+          <motion.form key="note-form" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} onSubmit={handleAddNote}
+            className="p-8 rounded-[2rem] space-y-4"
+            style={{ background: '#f0f0f0', boxShadow: '8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff' }}>
+            <h3 className="font-black text-xl italic text-indigo-600">Add New Note</h3>
+            <div className="space-y-3">
+              <input type="text" placeholder="Title" value={newNote.title} onChange={e => setNewNote({...newNote, title: e.target.value})} className="neu-input" required autoFocus />
+              <input type="text" placeholder="Subtitle (Optional)" value={newNote.subtitle} onChange={e => setNewNote({...newNote, subtitle: e.target.value})} className="neu-input" />
+              <textarea placeholder="Write your note here..." value={newNote.content} onChange={e => setNewNote({...newNote, content: e.target.value})} className="neu-input resize-none" rows={4} required />
+            </div>
+            <div className="flex justify-end gap-3">
+              <button type="button" onClick={() => setActiveForm(null)} className="neu-btn text-xs">Cancel</button>
+              <button type="submit" className="neu-btn text-xs" style={{ background: '#6366f1', color: 'white', boxShadow: '4px 4px 10px #4f52d9, -4px -4px 10px #7779ff' }}>Save Note</button>
+            </div>
+          </motion.form>
+        )}
       </AnimatePresence>
 
       <div className="space-y-6">
@@ -185,29 +229,31 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
               <p className="text-center text-sm text-zinc-400 py-6">No links found for "{searchQuery}"</p>
             ) : (
               searchResults.map(link => (
-                <div key={link.id}>
+                <div key={link.id} className="max-w-xs mx-auto sm:mx-0">
                   {link.playlistId && (
                     <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest px-2 mb-1">
                       📁 {profile.playlists?.find(p => p.id === link.playlistId)?.name || 'Playlist'}
                     </p>
                   )}
-                  <LinkRow link={link} user={user} profile={profile} />
+                  <LinkCard link={link} user={user} profile={profile} />
                 </div>
               ))
             )}
           </>
         ) : (
           <>
-            {pagedLinks.map(link => (
-              <div key={link.id} draggable
-                onDragStart={() => handleDragStart(link.id)}
-                onDragOver={e => handleDragOver(e, link.id)}
-                onDrop={() => handleDrop(link.id)}
-                onDragEnd={handleDragEnd}
-                className={`transition-all cursor-grab active:cursor-grabbing ${dragOverId === link.id ? 'scale-[1.02] opacity-70' : ''} ${draggedId === link.id ? 'opacity-40' : ''}`}>
-                <LinkRow link={link} user={user} profile={profile} />
-              </div>
-            ))}
+            <div className="links-grid">
+              {pagedLinks.map(link => (
+                <div key={link.id} draggable
+                  onDragStart={() => handleDragStart(link.id)}
+                  onDragOver={e => handleDragOver(e, link.id)}
+                  onDrop={() => handleDrop(link.id)}
+                  onDragEnd={handleDragEnd}
+                  className={`transition-all cursor-grab active:cursor-grabbing ${dragOverId === link.id ? 'scale-[1.02] opacity-70' : ''} ${draggedId === link.id ? 'opacity-40' : ''}`}>
+                  <LinkCard link={link} user={user} profile={profile} />
+                </div>
+              ))}
+            </div>
 
             {/* Pagination */}
             {totalPages > 1 && (
@@ -234,6 +280,19 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
           </>
         )}
       </div>
+
+      {/* Notes */}
+      {!isSearching && allNotes.length > 0 && (
+        <div className="space-y-4">
+          <div className="flex items-center justify-between px-1">
+            <h2 className="text-xs font-bold text-zinc-400 uppercase tracking-widest">My Notes</h2>
+            <span className="text-xs text-zinc-400 font-medium">{allNotes.length} note{allNotes.length !== 1 ? 's' : ''}</span>
+          </div>
+          {allNotes.map(note => (
+            <NoteRow key={note.id} note={note} user={user} profile={profile} />
+          ))}
+        </div>
+      )}
 
       {/* Back to Top */}
       <AnimatePresence>
