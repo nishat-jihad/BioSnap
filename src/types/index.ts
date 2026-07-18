@@ -13,10 +13,20 @@ export interface Playlist {
   name: string;
 }
 
+export interface NoteItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  content: string;
+  pinned: boolean;
+  createdAt: number;
+}
+
 export interface UserProfile {
   fullName: string;
   username: string;
   email: string;
   links: LinkItem[];
   playlists: Playlist[];
+  notes?: NoteItem[];
 }
