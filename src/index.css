@@ -868,3 +868,135 @@
 .page-item.active .page-link:hover {
   color: white;
 }
+
+/* ✅ Links Grid — 3 cards per row */
+.links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .links-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .links-grid { grid-template-columns: 1fr; }
+}
+
+.link-card {
+  background: #f0f0f0;
+  border-radius: 1.25rem;
+  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.4rem;
+  height: 100%;
+  transition: all 0.3s;
+}
+
+.link-card:hover {
+  box-shadow: 8px 8px 16px #c8c8c8, -8px -8px 16px #ffffff;
+}
+
+.link-card-favicon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  margin-bottom: 0.2rem;
+}
+
+.link-card-pin-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #f97316;
+  border-radius: 9999px;
+  padding: 4px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.link-card-title-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.link-card-title {
+  font-weight: 700;
+  color: #18181b;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+  transition: color 0.2s;
+}
+
+.link-card-title-link:hover .link-card-title {
+  color: #6366f1;
+}
+
+.link-card-external-icon {
+  color: #d4d4d8;
+  flex-shrink: 0;
+}
+
+.link-card-subtitle {
+  font-size: 0.75rem;
+  color: #71717a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.link-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.link-card-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  box-shadow: 3px 3px 6px #d1d1d1, -3px -3px 6px #ffffff;
+  color: #6366f1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.link-card-action-btn:hover {
+  box-shadow: 4px 4px 8px #c8c8c8, -4px -4px 8px #ffffff;
+}
+
+.link-card-action-btn:active {
+  box-shadow: inset 2px 2px 5px #c5c5c5, inset -2px -2px 5px #ffffff;
+}
+
+.link-card-action-btn.active {
+  color: #f97316;
+}
+
+.link-card-action-btn.copied {
+  color: #22c55e;
+}
+
+.link-card-action-btn.delete:hover {
+  color: #ef4444;
+}
