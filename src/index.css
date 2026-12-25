@@ -1,4 +1,3 @@
-
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:#151515;background:linear-gradient(180deg,#fbf5e6,#fbfaf6 700px) #fbfaf6}
@@ -129,3 +128,6 @@ button:active{transform:scale(.97)}
 .group{margin-top:28px}.group>.grid{margin-top:12px}
 .pager{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
 .dragover{opacity:.6}
+
+.logo{height:46px}
+@media(max-width:700px){.logo{height:36px}}
