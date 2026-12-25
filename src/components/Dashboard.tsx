@@ -3,8 +3,6 @@ import { User } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { UserProfile, LinkItem, Playlist, NoteItem } from '../types';
-import { motion, AnimatePresence } from 'motion/react';
-import { Plus, FolderPlus, Search, StickyNote } from 'lucide-react';
 import LinkCard from './LinkCard';
 import NoteRow from './NoteRow';
 import PlaylistRow from './PlaylistRow';
@@ -20,6 +18,7 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const [dragOverId, setDragOverId] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [filter, setFilter] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
   const [toast, setToast] = useState<{ msg: string; type: 'info' | 'success' } | null>(null);
 
@@ -119,193 +118,88 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
   };
   const handleDragEnd = () => { setDraggedId(null); setDragOverId(null); };
 
+  const q = searchQuery.trim().toLowerCase();
+  const notes = allNotes.filter(n => `${n.title} ${n.subtitle} ${n.content}`.toLowerCase().includes(q));
+  const playlists = (profile.playlists || []).filter(p => !q || p.name.toLowerCase().includes(q));
+  const show = (name: string) => filter === 'All' || filter === name;
+
   return (
-    <div className="space-y-8">
-
-      {/* Toast */}
-      <AnimatePresence>
-        {toast && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-24 left-1/2 z-[200]"
-            style={{ transform: 'translateX(-50%)', pointerEvents: 'none' }}
-          >
-            <div className="px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 shadow-xl whitespace-nowrap"
-              style={{
-                background: toast.type === 'info' ? '#6366f1' : '#22c55e',
-                color: 'white',
-                boxShadow: toast.type === 'info' ? '0 8px 32px rgba(99,102,241,0.4)' : '0 8px 32px rgba(34,197,94,0.4)',
-              }}
-            >
-              {toast.type === 'info' ? '📄' : '✅'} {toast.msg}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Add URL + New Playlist + Add Note */}
-      <div className="flex flex-wrap gap-4">
-        <button onClick={() => setActiveForm(activeForm === 'link' ? null : 'link')}
-          className={`add-url-btn flex-1 py-5 text-lg ${activeForm === 'link' ? 'active' : ''}`}>
-          <Plus size={24} /> Add URL
-        </button>
-        <button onClick={() => setActiveForm(activeForm === 'playlist' ? null : 'playlist')}
-          className={`playlist-btn px-8 py-5 text-lg ${activeForm === 'playlist' ? 'active' : ''}`}>
-          <FolderPlus size={24} className="text-orange-500" /> New Playlist
-        </button>
-        <button onClick={() => setActiveForm(activeForm === 'note' ? null : 'note')}
-          className={`playlist-btn px-8 py-5 text-lg ${activeForm === 'note' ? 'active' : ''}`}>
-          <StickyNote size={24} className="text-indigo-500" /> Add Note
-        </button>
+    <div className="wrap dash">
+      {toast && <div className="toast" role="status">{toast.msg}</div>}
+      <div className="bar">
+        <h2>My links and notes</h2>
+        <button className="solid" onClick={() => setActiveForm('link')}>Add link</button>
+        <button onClick={() => setActiveForm('note')}>Add note</button>
+        <button onClick={() => setActiveForm('playlist')}>New playlist</button>
+      </div>
+      <p>Everything you have saved is here. Add something new, filter by type, or search to jump straight to it.</p><br />
+      <input type="search" placeholder="Search by title, subtitle or address" aria-label="Search" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+      <div className="bar">
+        {['All', 'Links', 'Notes', 'Playlists'].map(n => <button key={n} className={filter === n ? 'on-tab' : ''} onClick={() => setFilter(n)}>{n}</button>)}
       </div>
 
-      <AnimatePresence mode="wait">
-        {activeForm === 'link' && (
-          <motion.form key="link-form" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} onSubmit={handleAddLink}
-            className="p-8 rounded-[2rem] space-y-4"
-            style={{ background: '#f0f0f0', boxShadow: '8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff' }}>
-            <h3 className="font-black text-xl italic text-indigo-600">Add New URL</h3>
-            <div className="space-y-3">
-              <input type="text" placeholder="Title" value={newLink.title} onChange={e => setNewLink({...newLink, title: e.target.value})} className="neu-input" required />
-              <input type="text" placeholder="Subtitle (Optional)" value={newLink.subtitle} onChange={e => setNewLink({...newLink, subtitle: e.target.value})} className="neu-input" />
-              <input type="url" placeholder="https://..." value={newLink.url} onChange={e => setNewLink({...newLink, url: e.target.value})} className="neu-input" required />
-            </div>
-            <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setActiveForm(null)} className="neu-btn text-xs">Cancel</button>
-              <button type="submit" className="neu-btn text-xs" style={{ background: '#6366f1', color: 'white', boxShadow: '4px 4px 10px #4f52d9, -4px -4px 10px #7779ff' }}>Save Link</button>
-            </div>
-          </motion.form>
-        )}
-        {activeForm === 'playlist' && (
-          <motion.form key="playlist-form" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} onSubmit={handleAddPlaylist}
-            className="p-8 rounded-[2rem] space-y-4"
-            style={{ background: '#f0f0f0', boxShadow: '8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff' }}>
-            <h3 className="font-black text-xl italic text-orange-600">Create Playlist</h3>
-            <input type="text" placeholder="Playlist Name..." value={newPlaylistName} onChange={e => setNewPlaylistName(e.target.value)} className="neu-input" required autoFocus />
-            <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setActiveForm(null)} className="neu-btn text-xs">Cancel</button>
-              <button type="submit" className="neu-btn text-xs" style={{ background: '#f97316', color: 'white', boxShadow: '4px 4px 10px #d9620e, -4px -4px 10px #ff8534' }}>Create</button>
-            </div>
-          </motion.form>
-        )}
-        {activeForm === 'note' && (
-          <motion.form key="note-form" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} onSubmit={handleAddNote}
-            className="p-8 rounded-[2rem] space-y-4"
-            style={{ background: '#f0f0f0', boxShadow: '8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff' }}>
-            <h3 className="font-black text-xl italic text-indigo-600">Add New Note</h3>
-            <div className="space-y-3">
-              <input type="text" placeholder="Title" value={newNote.title} onChange={e => setNewNote({...newNote, title: e.target.value})} className="neu-input" required autoFocus />
-              <input type="text" placeholder="Subtitle (Optional)" value={newNote.subtitle} onChange={e => setNewNote({...newNote, subtitle: e.target.value})} className="neu-input" />
-              <textarea placeholder="Write your note here..." value={newNote.content} onChange={e => setNewNote({...newNote, content: e.target.value})} className="neu-input resize-none" rows={4} required />
-            </div>
-            <div className="flex justify-end gap-3">
-              <button type="button" onClick={() => setActiveForm(null)} className="neu-btn text-xs">Cancel</button>
-              <button type="submit" className="neu-btn text-xs" style={{ background: '#6366f1', color: 'white', boxShadow: '4px 4px 10px #4f52d9, -4px -4px 10px #7779ff' }}>Save Note</button>
-            </div>
-          </motion.form>
-        )}
-      </AnimatePresence>
-
-      <div className="space-y-6">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="text-xs font-bold text-zinc-400 uppercase tracking-widest">My Content</h2>
-          {displayLinks.length > 0 && (
-            <span className="text-xs text-zinc-400 font-medium">{displayLinks.length} link{displayLinks.length !== 1 ? 's' : ''}</span>
-          )}
-        </div>
-
-        {/* Search */}
-        <div className="relative">
-          <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 z-10" />
-          <input type="text" placeholder="Search all links including playlists..." value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)} className="search-input w-full" />
-        </div>
-
-        {isSearching ? (
-          <>
-            {searchResults.length === 0 ? (
-              <p className="text-center text-sm text-zinc-400 py-6">No links found for "{searchQuery}"</p>
-            ) : (
-              searchResults.map(link => (
-                <div key={link.id} className="max-w-xs mx-auto sm:mx-0">
-                  {link.playlistId && (
-                    <p className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest px-2 mb-1">
-                      📁 {profile.playlists?.find(p => p.id === link.playlistId)?.name || 'Playlist'}
-                    </p>
-                  )}
-                  <LinkCard link={link} user={user} profile={profile} />
-                </div>
-              ))
-            )}
-          </>
-        ) : (
-          <>
-            <div className="links-grid">
-              {pagedLinks.map(link => (
-                <div key={link.id} draggable
-                  onDragStart={() => handleDragStart(link.id)}
-                  onDragOver={e => handleDragOver(e, link.id)}
-                  onDrop={() => handleDrop(link.id)}
-                  onDragEnd={handleDragEnd}
-                  className={`transition-all cursor-grab active:cursor-grabbing ${dragOverId === link.id ? 'scale-[1.02] opacity-70' : ''} ${draggedId === link.id ? 'opacity-40' : ''}`}>
-                  <LinkCard link={link} user={user} profile={profile} />
-                </div>
-              ))}
-            </div>
-
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <nav aria-label="Links page navigation" className="pt-2">
-                <ul className="pagination">
-                  <li className={`page-item${currentPage === 1 ? ' disabled' : ''}`}>
-                    <button className="page-link" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1}>Previous</button>
-                  </li>
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
-                    <li key={page} className={`page-item${currentPage === page ? ' active' : ''}`}>
-                      <button className="page-link" onClick={() => setCurrentPage(page)}>{page}</button>
-                    </li>
-                  ))}
-                  <li className={`page-item${currentPage === totalPages ? ' disabled' : ''}`}>
-                    <button className="page-link" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}>Next</button>
-                  </li>
-                </ul>
-              </nav>
-            )}
-
-            {(profile.playlists || []).map(p => (
-              <PlaylistRow key={p.id} playlist={p} links={profile.links.filter(l => l.playlistId === p.id)} user={user} profile={profile} />
-            ))}
-          </>
-        )}
-      </div>
-
-      {/* Notes */}
-      {!isSearching && allNotes.length > 0 && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-xs font-bold text-zinc-400 uppercase tracking-widest">My Notes</h2>
-            <span className="text-xs text-zinc-400 font-medium">{allNotes.length} note{allNotes.length !== 1 ? 's' : ''}</span>
-          </div>
-          {allNotes.map(note => (
-            <NoteRow key={note.id} note={note} user={user} profile={profile} />
-          ))}
-        </div>
+      {activeForm === 'link' && (
+        <div className="overlay"><form className="modal" onSubmit={handleAddLink}>
+          <h2>New link</h2>
+          <input required autoFocus placeholder="Title" aria-label="Title" value={newLink.title} onChange={e => setNewLink({ ...newLink, title: e.target.value })} />
+          <input  placeholder="Subtitle (optional)" aria-label="Subtitle (optional)" value={newLink.subtitle} onChange={e => setNewLink({ ...newLink, subtitle: e.target.value })} />
+          <input type="url" required placeholder="https://..." aria-label="https://..." value={newLink.url} onChange={e => setNewLink({ ...newLink, url: e.target.value })} />
+          <button type="submit" className="solid">Save link</button><button type="button" onClick={() => setActiveForm(null)}>Cancel</button>
+        </form></div>
+      )}
+      {activeForm === 'playlist' && (
+        <div className="overlay"><form className="modal" onSubmit={handleAddPlaylist}>
+          <h2>New playlist</h2>
+          <input required autoFocus placeholder="Playlist name" aria-label="Playlist name" value={newPlaylistName} onChange={e => setNewPlaylistName(e.target.value)} />
+          <button type="submit" className="solid">Create</button><button type="button" onClick={() => setActiveForm(null)}>Cancel</button>
+        </form></div>
+      )}
+      {activeForm === 'note' && (
+        <div className="overlay"><form className="modal" onSubmit={handleAddNote}>
+          <h2>New note</h2>
+          <input required autoFocus placeholder="Title" aria-label="Title" value={newNote.title} onChange={e => setNewNote({ ...newNote, title: e.target.value })} />
+          <input  placeholder="Subtitle (optional)" aria-label="Subtitle (optional)" value={newNote.subtitle} onChange={e => setNewNote({ ...newNote, subtitle: e.target.value })} />
+          <textarea required rows={4} placeholder="Write your note here..." aria-label="Note" value={newNote.content} onChange={e => setNewNote({ ...newNote, content: e.target.value })} />
+          <button type="submit" className="solid">Save note</button><button type="button" onClick={() => setActiveForm(null)}>Cancel</button>
+        </form></div>
       )}
 
-      {/* Back to Top */}
-      <AnimatePresence>
-        {showBackToTop && (
-          <motion.button initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.5 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="back-to-top-btn fixed bottom-8 right-8 z-50" aria-label="Back to top">
-            <svg viewBox="0 0 384 512" className="svgIcon">
-              <path d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z" />
-            </svg>
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {show('Links') && (isSearching ? (
+        <div className="grid">
+          {searchResults.map(link => <LinkCard key={link.id} link={link} user={user} profile={profile} />)}
+          {searchResults.length === 0 && <p>No links found.</p>}
+        </div>
+      ) : (
+        <>
+          <div className="grid">
+            {pagedLinks.map(link => (
+              <div key={link.id} draggable onDragStart={() => handleDragStart(link.id)} onDragOver={e => handleDragOver(e, link.id)}
+                onDrop={() => handleDrop(link.id)} onDragEnd={handleDragEnd} className={dragOverId === link.id || draggedId === link.id ? 'stack dragover' : 'stack'}>
+                <LinkCard link={link} user={user} profile={profile} />
+              </div>
+            ))}
+          </div>
+          {displayLinks.length === 0 && <p>No links yet. Press “Add link” to save your first one.</p>}
+          {totalPages > 1 && (
+            <nav className="pager" aria-label="Pages">
+              <button disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>Previous</button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => <button key={n} className={currentPage === n ? 'on-tab' : ''} onClick={() => setCurrentPage(n)}>{n}</button>)}
+              <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>Next</button>
+            </nav>
+          )}
+        </>
+      ))}
+
+      {show('Playlists') && playlists.map(p => (
+        <PlaylistRow key={p.id} playlist={p} links={(profile.links || []).filter(l => l.playlistId === p.id)} user={user} profile={profile} />
+      ))}
+
+      {show('Notes') && notes.length > 0 && (
+        <div className="group"><h2>My notes</h2>
+          <div className="grid">{notes.map(n => <NoteRow key={n.id} note={n} user={user} profile={profile} />)}</div>
+        </div>
+      )}
+      {showBackToTop && <button className="totop" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>Top</button>}
     </div>
   );
 }

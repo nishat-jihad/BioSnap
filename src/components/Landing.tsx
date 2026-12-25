@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { signInWithRedirect, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword, getRedirectResult } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
-import { motion } from 'motion/react';
-import { Mail, Lock, ArrowRight, Chrome } from 'lucide-react';
 
 const isWebView = () => {
   const ua = navigator.userAgent.toLowerCase();
@@ -13,6 +11,7 @@ export default function Landing() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [signup, setSignup] = useState(false);
 
   useEffect(() => {
     getRedirectResult(auth).catch((err: any) => {
@@ -51,92 +50,19 @@ export default function Landing() {
   };
 
   return (
-    <div className="max-w-md mx-auto py-12">
-      <div className="text-center mb-12">
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-6xl font-black tracking-tighter mb-4 leading-none"
-        >
-          Your Bio, <br />
-          <span className="bg-clip-text text-transparent bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent">Perfectly Snapped.</span>
-        </motion.h1>
-        <p className="text-zinc-700 dark:text-zinc-200 text-xl font-medium mb-2">
-          The most colorful way to manage your digital life.
-        </p>
-        <p className="text-zinc-500 dark:text-zinc-400 text-sm font-bold uppercase tracking-widest">
-          Save your link in a single site and use whenever you want
-        </p>
-      </div>
-
-      <div className="glass-card p-10 rounded-[2.5rem] shadow-2xl shadow-brand-primary/10">
-        <button
-          onClick={handleGoogleSignIn}
-          className="w-full flex items-center justify-center gap-3 py-4 px-4 font-bold mb-8 neu-google-btn"
-        >
-          <Chrome size={22} className="text-brand-primary" />
-          Continue with Google
-        </button>
-
-        <div className="relative mb-8">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-zinc-200 dark:border-zinc-800"></div>
-          </div>
-          <div className="relative flex justify-center text-[10px] font-black uppercase tracking-widest">
-            <span className="bg-white dark:bg-zinc-900 px-4 text-zinc-400">Or use your email</span>
-          </div>
-        </div>
-
-        <form onSubmit={handleEmailAuth} className="space-y-5">
-          <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-widest text-zinc-400 ml-2">Email</label>
-            <div className="relative">
-              <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-primary z-10" size={20} />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="neu-search-input"
-                placeholder="hello@biosnap.me"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-black uppercase tracking-widest text-zinc-400 ml-2">Password</label>
-            <div className="relative">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-secondary z-10" size={20} />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="neu-search-input"
-                placeholder="••••••••"
-              />
-            </div>
-          </div>
-
-          {error && (
-            <motion.p 
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="text-red-500 text-xs font-bold bg-red-50 dark:bg-red-900/20 p-3 rounded-xl border border-red-100 dark:border-red-900/30"
-            >
-              {error}
-            </motion.p>
-          )}
-
-          <button
-            type="submit"
-            className="w-full py-5 rounded-2xl font-black text-lg flex items-center justify-center gap-3 transition-all neu-primary-btn"
-          >
-            Get Started
-            <ArrowRight size={22} />
-          </button>
-        </form>
-      </div>
-    </div>
+    <div className="wrap"><div className="auth-row">
+      <div><h1>Your saved links are waiting.</h1><p className="lead">Everything you saved is right where you left it. Sign in to pick up your reading list, study resources, project tools and quick notes without digging through chats or browser tabs.</p><div className="pts"><div><h3>One-click access</h3><p>Open your favourite sites without searching your history again.</p></div><div><h3>Notes beside links</h3><p>Write down why you saved something, or what to do next.</p></div><div><h3>Easy to organise</h3><p>Group items into playlists and pin the ones you use daily.</p></div><div><h3>Free to use</h3><p>Save, edit, copy and delete your links at no cost.</p></div></div><p className="lead">New here? Create an account and add your first link. All you need is a title, a short subtitle and the address.</p></div>
+      <form onSubmit={handleEmailAuth} className="auth">
+        <h2>{signup ? 'Create your account' : 'Welcome back'}</h2>
+        <button type="button" className="google" onClick={handleGoogleSignIn}><img src="/google.png" alt="" />Continue with Google</button>
+        <span>or</span>
+        <input type="email" required placeholder="Email" aria-label="Email" value={email} onChange={e => setEmail(e.target.value)} />
+        <input type="password" required minLength={6} placeholder="Password" aria-label="Password" value={password} onChange={e => setPassword(e.target.value)} />
+        {error && <p className="error">{error}</p>}
+        <button type="submit" className="solid">{signup ? 'Create account' : 'Sign in'}</button>
+        <p>Sign in to reach your saved links and notes from any device.</p>
+        <p><button type="button" className="link" onClick={() => setSignup(!signup)}>{signup ? 'I already have an account' : 'Create a new account'}</button></p>
+      </form>
+    </div></div>
   );
 }

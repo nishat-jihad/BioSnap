@@ -1,1002 +1,131 @@
-@import "tailwindcss";
 
-@theme {
-  --color-zinc-950: #09090b;
-  --color-brand-primary: #6366f1;
-  --color-brand-secondary: #ec4899;
-  --color-brand-accent: #f59e0b;
-}
-
-@variant dark (&:where(.dark, .dark *));
-
-@layer base {
-  body {
-    @apply transition-colors duration-500;
-  }
-}
-
-/* ✅ Dotted background */
-.mesh-gradient {
-  background-color: #f8fafc;
-  background-image:
-    radial-gradient(circle, rgba(99, 102, 241, 0.22) 1px, transparent 1px),
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.06) 0, transparent 50%),
-    radial-gradient(at 50% 0%, rgba(236, 72, 153, 0.06) 0, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.06) 0, transparent 50%);
-  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
-}
-
-.dark .mesh-gradient {
-  background-color: #09090b;
-  background-image:
-    radial-gradient(circle, rgba(99, 102, 241, 0.18) 1px, transparent 1px),
-    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0, transparent 50%),
-    radial-gradient(at 50% 0%, rgba(236, 72, 153, 0.12) 0, transparent 50%),
-    radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.12) 0, transparent 50%);
-  background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
-}
-
-.glass-card {
-  @apply bg-white/70 dark:bg-zinc-900/70 backdrop-blur-xl border border-white/20 dark:border-zinc-800/50;
-}
-
-/* ✅ Back to Top Button */
-.back-to-top-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: linear-gradient(rgb(227, 203, 255), rgba(252, 235, 252, 1));
-  border: none;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0px 0px 0px 4px rgba(180, 160, 255, 0.253);
-  cursor: pointer;
-  transition-duration: 0.3s;
-  overflow: hidden;
-  position: relative;
-}
-
-.back-to-top-btn .svgIcon {
-  width: 12px;
-  transition-duration: 0.3s;
-}
-
-.back-to-top-btn .svgIcon path {
-  fill: #000000;
-}
-
-.back-to-top-btn:hover {
-  width: 140px;
-  border-radius: 50px;
-  transition-duration: 0.3s;
-  background-color: #7a18e5;
-  align-items: center;
-}
-
-.back-to-top-btn:hover .svgIcon {
-  transition-duration: 0.3s;
-  transform: translateY(-200%);
-}
-
-.back-to-top-btn::before {
-  position: absolute;
-  bottom: -20px;
-  content: "Back to Top";
-  color: #000000;
-  font-size: 0px;
-  white-space: nowrap;
-}
-
-.back-to-top-btn:hover::before {
-  font-size: 13px;
-  color: white;
-  opacity: 1;
-  bottom: unset;
-  transition-duration: 0.3s;
-}
-
-/* ✅ Search Input (neumorphism) */
-.search-input {
-  max-width: 100%;
-  width: 100%;
-  border: none;
-  outline: none;
-  background: none;
-  font-size: 15px;
-  color: #555;
-  padding: 13px 16px 13px 40px;
-  box-shadow: inset 8px 8px 8px #cbced1, inset -8px -8px 8px #ffffff;
-  border-radius: 25px;
-  transition: all 0.3s ease;
-}
-
-.search-input::placeholder {
-  color: #888;
-  transition: all 0.3s ease;
-}
-
-.search-input:focus::placeholder {
-  color: #bbb;
-}
-
-/* ✅ Neumorphic button base (Contact, Logout, Home, Cancel) */
-.neu-btn {
-  color: #090909;
-  padding: 0.6em 1.4em;
-  font-size: 14px;
-  border-radius: 0.5em;
-  background: #e8e8e8;
-  cursor: pointer;
-  border: 1px solid #e8e8e8;
-  transition: all 0.3s;
-  box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.neu-btn:active {
-  color: #666;
-  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
-}
-
-/* ✅ New Playlist button */
-.playlist-btn {
-  color: #090909;
-  padding: 0.6em 1.4em;
-  font-size: 14px;
-  border-radius: 0.5em;
-  background: #e8e8e8;
-  cursor: pointer;
-  border: 1px solid #e8e8e8;
-  transition: all 0.3s;
-  box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.playlist-btn:hover {
-  border: 1px solid white;
-}
-
-.playlist-btn:active {
-  box-shadow: 4px 4px 12px #c5c5c5, -4px -4px 12px #ffffff;
-}
-
-/* ✅ Add URL neumorphic button */
-.add-url-btn {
-  color: #090909;
-  background: #e8e8e8;
-  cursor: pointer;
-  border: 1px solid #e8e8e8;
-  transition: all 0.3s;
-  box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
-  font-weight: 900;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border-radius: 1rem;
-}
-
-.add-url-btn:active {
-  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
-}
-
-.add-url-btn.active {
-  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
-  color: #555;
-}
-
-/* ✅ Neumorphic input (for playlist name, add url fields) */
-.neu-input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: none;
-  font-size: 15px;
-  color: #555;
-  padding: 13px 16px;
-  box-shadow: inset 8px 8px 8px #cbced1, inset -8px -8px 8px #ffffff;
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.neu-input::placeholder {
-  color: #888;
-}
-
-/* ✅ Neumorphic link card */
-.neu-card {
-  background: #f0f0f0;
-  border-radius: 1rem;
-  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
-  border: none;
-  transition: all 0.3s;
-}
-
-.neu-card:hover {
-  box-shadow: 8px 8px 16px #c8c8c8, -8px -8px 16px #ffffff;
-}
-
-/* ✅ Dark/Light Toggle */
-.toggle-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  border-radius: .5em;
-  padding: .125em;
-  background-image: linear-gradient(to bottom, #d5d5d5, #e8e8e8);
-  box-shadow: 0 1px 1px rgb(255 255 255 / .6);
-  font-size: 1.2em;
-}
-
-.toggle-checkbox {
-  appearance: none;
-  position: absolute;
-  z-index: 1;
-  border-radius: inherit;
-  width: 100%;
-  height: 100%;
-  font: inherit;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.toggle-container {
-  display: flex;
-  align-items: center;
-  position: relative;
-  border-radius: .375em;
-  width: 3em;
-  height: 1.5em;
-  background-color: #e8e8e8;
-  box-shadow: inset 0 0 .0625em .125em rgb(255 255 255 / .2), inset 0 .0625em .125em rgb(0 0 0 / .4);
-  transition: background-color .4s linear;
-}
-
-.toggle-checkbox:checked + .toggle-container {
-  background-color: #f3b519;
-}
-
-.toggle-button {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  left: .0625em;
-  border-radius: .3125em;
-  width: 1.375em;
-  height: 1.375em;
-  background-color: #e8e8e8;
-  box-shadow: inset 0 -.0625em .0625em .125em rgb(0 0 0 / .1), inset 0 -.125em .0625em rgb(0 0 0 / .2), inset 0 .1875em .0625em rgb(255 255 255 / .3), 0 .125em .125em rgb(0 0 0 / .5);
-  transition: left .4s;
-}
-
-.toggle-checkbox:checked + .toggle-container > .toggle-button {
-  left: 1.5625em;
-}
-
-.toggle-button-circles-container {
-  display: grid;
-  grid-template-columns: repeat(3, min-content);
-  gap: .125em;
-  position: absolute;
-  margin: 0 auto;
-}
-
-.toggle-button-circle {
-  border-radius: 50%;
-  width: .125em;
-  height: .125em;
-  background-image: radial-gradient(circle at 50% 0, #f5f5f5, #c4c4c4);
-}
-
-/* ✅ Neumorphic Google Button (Landing page) */
-.neu-google-btn {
-  background: #e8e8e8;
-  border: 1px solid #e8e8e8;
-  border-radius: 1.5rem;
-  box-shadow: 6px 6px 12px #c5c5c5, -6px -6px 12px #ffffff;
-  cursor: pointer;
-  transition: all 0.3s;
-  color: #090909;
-}
-
-.neu-google-btn:hover {
-  box-shadow: 8px 8px 16px #c0c0c0, -8px -8px 16px #ffffff;
-}
-
-.neu-google-btn:active {
-  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
-}
-
-/* ✅ Neumorphic Search-style Input (Landing page email & password) */
-.neu-search-input {
-  max-width: 100%;
-  width: 100%;
-  border: none;
-  outline: none;
-  background: #f0f0f0;
-  font-size: 15px;
-  color: #555;
-  padding: 16px 16px 16px 48px;
-  box-shadow: inset 8px 8px 8px #cbced1, inset -8px -8px 8px #ffffff;
-  border-radius: 1.5rem;
-  transition: all 0.3s ease;
-}
-
-.neu-search-input::placeholder {
-  color: #888;
-  transition: all 0.3s ease;
-}
-
-.neu-search-input:focus::placeholder {
-  color: #bbb;
-}
-
-/* ✅ Neumorphic Primary Button (Get Started) */
-.neu-primary-btn {
-  background: linear-gradient(145deg, #7577f3, #5456d4);
-  color: white;
-  border: none;
-  cursor: pointer;
-  box-shadow: 6px 6px 14px #a8a9f0, -4px -4px 10px #ffffff;
-  transition: all 0.3s;
-}
-
-.neu-primary-btn:hover {
-  box-shadow: 8px 8px 18px #a0a1ec, -4px -4px 12px #ffffff;
-  transform: scale(1.01);
-}
-
-.neu-primary-btn:active {
-  box-shadow: inset 4px 4px 10px rgba(0, 0, 0, 0.2), inset -4px -4px 10px rgba(255, 255, 255, 0.15);
-  transform: scale(0.99);
-}
-
-/* ✅ Neumorphic Contact Page */
-.neu-contact-card {
-  background: #f0f0f0;
-  border-radius: 2.5rem;
-  box-shadow: 12px 12px 24px #d1d1d1, -12px -12px 24px #ffffff;
-}
-
-.neu-contact-item {
-  background: #f0f0f0;
-  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
-  border: none;
-  cursor: pointer;
-}
-
-.neu-contact-item:hover {
-  box-shadow: 8px 8px 16px #cacaca, -8px -8px 16px #ffffff;
-}
-
-.neu-contact-item:active {
-  box-shadow: inset 4px 4px 10px #d1d1d1, inset -4px -4px 10px #ffffff;
-}
-
-.neu-contact-icon-wrap {
-  background: #f0f0f0;
-  box-shadow: 4px 4px 8px #d1d1d1, -4px -4px 8px #ffffff;
-}
-
-.neu-icon-box {
-  background: #f0f0f0;
-  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
-}
-
-.neu-contact-dark-btn {
-  background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
-  color: white;
-  border: none;
-  cursor: pointer;
-  box-shadow: 6px 6px 12px #c5c5c5, -4px -4px 10px #ffffff;
-  transition: all 0.3s;
-}
-
-.neu-contact-dark-btn:hover {
-  box-shadow: 8px 8px 16px #c0c0c0, -4px -4px 12px #ffffff;
-}
-
-.neu-contact-dark-btn:active {
-  box-shadow: inset 4px 4px 10px rgba(0,0,0,0.3), inset -4px -4px 10px rgba(255,255,255,0.05);
-}
-
-.neu-contact-light-btn {
-  background: #f0f0f0;
-  border: none;
-  cursor: pointer;
-  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
-  transition: all 0.3s;
-}
-
-.neu-contact-light-btn:hover {
-  box-shadow: 8px 8px 16px #cacaca, -8px -8px 16px #ffffff;
-}
-
-.neu-contact-light-btn:active {
-  box-shadow: inset 4px 4px 10px #d1d1d1, inset -4px -4px 10px #ffffff;
-}
-
-.neu-contact-footer {
-  background: #ebebeb;
-  border-top: 1px solid #e0e0e0;
-  box-shadow: inset 0 4px 8px #d1d1d1;
-}
-
-/* ✅ Animated Delete Button */
-.delete-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: rgb(20, 20, 20);
-  border: none;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
-  cursor: pointer;
-  transition-duration: .3s;
-  overflow: hidden;
-  position: relative;
-}
-
-.delete-btn .delete-icon {
-  width: 12px;
-  transition-duration: .3s;
-}
-
-.delete-btn .delete-icon path {
-  fill: white;
-}
-
-.delete-btn:hover {
-  width: 110px;
-  border-radius: 50px;
-  transition-duration: .3s;
-  background-color: rgb(255, 69, 69);
-  align-items: center;
-}
-
-.delete-btn:hover .delete-icon {
-  width: 40px;
-  transition-duration: .3s;
-  transform: translateY(55%);
-}
-
-.delete-btn::before {
-  position: absolute;
-  top: -20px;
-  content: "Delete";
-  color: white;
-  transition-duration: .3s;
-  font-size: 2px;
-}
-
-.delete-btn:hover::before {
-  font-size: 13px;
-  opacity: 1;
-  transform: translateY(30px);
-  transition-duration: .3s;
-}
-
-/* ✅ Animated Delete (Trash) Button */
-.trash-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background-color: rgb(20, 20, 20);
-  border: none;
-  font-weight: 600;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.164);
-  cursor: pointer;
-  transition-duration: 0.3s;
-  overflow: hidden;
-  position: relative;
-  gap: 2px;
-  padding: 0;
-}
-
-.trash-btn .trash-icon {
-  width: 11px;
-  transition-duration: 0.3s;
-}
-
-.trash-btn .trash-icon path {
-  fill: white;
-}
-
-.trash-btn:hover {
-  transition-duration: 0.3s;
-  background-color: rgb(255, 69, 69);
-  align-items: center;
-  gap: 0;
-}
-
-.trash-btn .bin-top {
-  transform-origin: bottom right;
-}
-
-.trash-btn:hover .bin-top {
-  transition-duration: 0.5s;
-  transform: rotate(160deg);
-}
-
-/* ✅ Neumorphic Playlist Action Buttons (+ and ...) */
-.neu-playlist-action-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: #e8e8e8;
-  border: 1px solid #e8e8e8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 5px 5px 10px #c5c5c5, -5px -5px 10px #ffffff;
-}
-
-.neu-playlist-action-btn:hover {
-  box-shadow: 6px 6px 12px #c0c0c0, -6px -6px 12px #ffffff;
-}
-
-.neu-playlist-action-btn:active {
-  box-shadow: inset 4px 4px 8px #c5c5c5, inset -4px -4px 8px #ffffff;
-}
-
-/* ✅ Animated Copy Button (Neumorphic) */
-.copy-btn {
-  background: #e8e8e8;
-  width: 90px;
-  height: 32px;
-  border: none;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 11px;
-  cursor: pointer;
-  overflow: hidden;
-  transition-duration: 700ms;
-  position: relative;
-  box-shadow: 5px 5px 10px #c5c5c5, -5px -5px 10px #ffffff;
-}
-
-.copy-btn span:first-child {
-  color: #6366f1;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-}
-
-.copy-btn span:last-child {
-  position: absolute;
-  color: #ffffff;
-  opacity: 0;
-  transform: translateY(100%) translateX(-50%);
-  height: 14px;
-  line-height: 13px;
-  white-space: nowrap;
-}
-
-.copy-btn.copied {
-  background: #6366f1;
-  width: 90px;
-  height: 32px;
-  box-shadow: inset 4px 4px 8px #4547c4, inset -4px -4px 8px #8183ff;
-  transition-delay: 100ms;
-  transition-duration: 500ms;
-}
-
-.copy-btn.copied span:first-child {
-  color: #c7c8fb;
-  transform: translateX(-50%) translateY(-150%);
-  opacity: 0;
-  transition-duration: 500ms;
-}
-
-.copy-btn.copied span:last-child {
-  transform: translateX(-50%) translateY(-50%);
-  opacity: 1;
-  transition-delay: 300ms;
-  transition-duration: 500ms;
-  color: #ffffff;
-}
-
-/* ✅ Neumorphic Inline Form Inputs (Playlist add form) */
-.neu-inline-input {
-  width: 100%;
-  border: none;
-  outline: none;
-  background: #f0f0f0;
-  font-size: 14px;
-  color: #555;
-  padding: 12px 18px;
-  box-shadow: inset 6px 6px 8px #cbced1, inset -6px -6px 8px #ffffff;
-  border-radius: 20px;
-  transition: all 0.3s ease;
-  display: block;
-}
-
-.neu-inline-input::placeholder {
-  color: #aaa;
-}
-
-/* ✅ Neumorphic Cancel button (inline form) */
-.neu-inline-cancel-btn {
-  padding: 8px 16px;
-  border-radius: 10px;
-  background: #e8e8e8;
-  border: 1px solid #e8e8e8;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #888;
-  cursor: pointer;
-  box-shadow: 4px 4px 8px #c5c5c5, -4px -4px 8px #ffffff;
-  transition: all 0.3s;
-}
-
-.neu-inline-cancel-btn:hover {
-  color: #555;
-  box-shadow: 5px 5px 10px #c0c0c0, -5px -5px 10px #ffffff;
-}
-
-.neu-inline-cancel-btn:active {
-  box-shadow: inset 3px 3px 6px #c5c5c5, inset -3px -3px 6px #ffffff;
-}
-
-/* ✅ Neumorphic Add button (inline form) */
-.neu-inline-add-btn {
-  padding: 8px 20px;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #7577f3, #5456d4);
-  border: none;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: white;
-  cursor: pointer;
-  box-shadow: 4px 4px 10px #a8a9f0, -3px -3px 8px #ffffff;
-  transition: all 0.3s;
-}
-
-.neu-inline-add-btn:hover {
-  box-shadow: 5px 5px 12px #a0a1ec, -3px -3px 10px #ffffff;
-}
-
-.neu-inline-add-btn:active {
-  box-shadow: inset 3px 3px 8px rgba(0,0,0,0.2), inset -3px -3px 6px rgba(255,255,255,0.1);
-}
-
-/* ✅ Neumorphic Footer Buttons (dark background) */
-.neu-footer-btn {
-  padding: 8px 18px;
-  border-radius: 10px;
-  background: #2a2a2a;
-  border: none;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #a1a1aa;
-  cursor: pointer;
-  box-shadow: 4px 4px 10px #111111, -4px -4px 10px #3a3a3a;
-  transition: all 0.3s;
-}
-
-.neu-footer-btn:hover {
-  color: #ffffff;
-  box-shadow: 5px 5px 12px #0d0d0d, -5px -5px 12px #404040;
-}
-
-.neu-footer-btn:active {
-  box-shadow: inset 3px 3px 8px #111111, inset -3px -3px 8px #3a3a3a;
-}
-
-/* ✅ Fix Copy Button width so text shows fully */
-.copy-btn {
-  width: 105px !important;
-}
-
-/* ✅ Neumorphic Blue Pin Button */
-.neu-pin-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: #e8e8e8;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: #a0a0a0;
-  box-shadow: 5px 5px 10px #c5c5c5, -5px -5px 10px #ffffff;
-  transition: all 0.3s;
-}
-
-.neu-pin-btn:hover {
-  color: #6366f1;
-  box-shadow: 6px 6px 12px #c0c0c0, -6px -6px 12px #ffffff;
-}
-
-/* ✅ Pinned state — blue neumorphism */
-.neu-pin-btn--active {
-  background: linear-gradient(145deg, #7577f3, #5456d4);
-  color: white;
-  box-shadow: 4px 4px 10px #a8a9f0, -3px -3px 8px #ffffff;
-}
-
-.neu-pin-btn--active:hover {
-  box-shadow: 5px 5px 12px #9fa0ec, -3px -3px 10px #ffffff;
-  color: white;
-}
-
-/* ✅ Edit CTA Button */
-.editBtn {
-  width: 55px;
-  height: 55px;
-  border-radius: 20px;
-  border: none;
-  background-color: #e8e8e8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 5px 5px 10px #c5c5c5, -5px -5px 10px #ffffff;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: all 0.3s;
-  flex-shrink: 0;
-}
-.editBtn::before {
-  content: "";
-  width: 200%;
-  height: 200%;
-  background-color: rgba(99, 102, 241, 0.08);
-  position: absolute;
-  z-index: 1;
-  transform: scale(0);
-  transition: all 0.3s;
-  border-radius: 50%;
-  filter: blur(10px);
-}
-.editBtn:hover::before {
-  transform: scale(1);
-}
-.editBtn:hover {
-  box-shadow: inset 4px 4px 8px #c5c5c5, inset -4px -4px 8px #ffffff;
-}
-.editBtn svg {
-  height: 17px;
-  fill: #6366f1;
-  z-index: 3;
-  transition: all 0.2s;
-  transform-origin: bottom;
-}
-.editBtn:hover svg {
-  transform: rotate(-15deg) translateX(5px);
-}
-.editBtn::after {
-  content: "";
-  width: 25px;
-  height: 1.5px;
-  position: absolute;
-  bottom: 19px;
-  left: -5px;
-  background-color: #6366f1;
-  border-radius: 2px;
-  z-index: 2;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.5s ease-out;
-}
-.editBtn:hover::after {
-  transform: scaleX(1);
-  left: 0px;
-  transform-origin: right;
-}
-
-/* ✅ Pagination */
-.pagination {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  flex-wrap: wrap;
-}
-
-.page-item .page-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 38px;
-  height: 38px;
-  padding: 0 12px;
-  border-radius: 10px;
-  background: #e8e8e8;
-  border: 1px solid #e8e8e8;
-  color: #444;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 4px 4px 8px #c5c5c5, -4px -4px 8px #ffffff;
-  transition: all 0.2s ease;
-}
-
-.page-item .page-link:hover {
-  box-shadow: 5px 5px 10px #c0c0c0, -5px -5px 10px #ffffff;
-  color: #6366f1;
-}
-
-.page-item.active .page-link {
-  background: linear-gradient(145deg, #7577f3, #5456d4);
-  color: white;
-  border-color: transparent;
-  box-shadow: 4px 4px 10px #a8a9f0, -3px -3px 8px #ffffff;
-}
-
-.page-item.disabled .page-link {
-  opacity: 0.4;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-.page-item.active .page-link:hover {
-  color: white;
-}
-
-/* ✅ Links Grid — 3 cards per row */
-.links-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.1rem;
-}
-
-@media (max-width: 900px) {
-  .links-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 560px) {
-  .links-grid { grid-template-columns: 1fr; }
-}
-
-.link-card {
-  background: #f0f0f0;
-  border-radius: 1.25rem;
-  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
-  padding: 1.25rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.4rem;
-  height: 100%;
-  transition: all 0.3s;
-}
-
-.link-card:hover {
-  box-shadow: 8px 8px 16px #c8c8c8, -8px -8px 16px #ffffff;
-}
-
-.link-card-favicon {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  margin-bottom: 0.2rem;
-}
-
-.link-card-pin-badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  background: #f97316;
-  border-radius: 9999px;
-  padding: 4px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-}
-
-.link-card-title-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  max-width: 100%;
-  min-width: 0;
-}
-
-.link-card-title {
-  font-weight: 700;
-  color: #18181b;
-  font-size: 0.9rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 170px;
-  transition: color 0.2s;
-}
-
-.link-card-title-link:hover .link-card-title {
-  color: #6366f1;
-}
-
-.link-card-external-icon {
-  color: #d4d4d8;
-  flex-shrink: 0;
-}
-
-.link-card-subtitle {
-  font-size: 0.75rem;
-  color: #71717a;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
-.link-card-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-top: 0.5rem;
-}
-
-.link-card-action-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f0f0f0;
-  box-shadow: 3px 3px 6px #d1d1d1, -3px -3px 6px #ffffff;
-  color: #6366f1;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.link-card-action-btn:hover {
-  box-shadow: 4px 4px 8px #c8c8c8, -4px -4px 8px #ffffff;
-}
-
-.link-card-action-btn:active {
-  box-shadow: inset 2px 2px 5px #c5c5c5, inset -2px -2px 5px #ffffff;
-}
-
-.link-card-action-btn.active {
-  color: #f97316;
-}
-
-.link-card-action-btn.copied {
-  color: #22c55e;
-}
-
-.link-card-action-btn.delete:hover {
-  color: #ef4444;
-}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:#151515;background:linear-gradient(180deg,#fbf5e6,#fbfaf6 700px) #fbfaf6}
+.wrap{width:100%;padding:0 4vw}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:80px;flex-wrap:wrap}
+.logo{height:34px}header .logo{margin-right:auto;cursor:pointer}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:1.5px solid #d9d5ca;background:transparent;border-radius:999px;padding:10px 22px;font-weight:600;transition:.2s}
+.solid{background:#800020;border-color:#800020;color:#fff}.solid:hover{background:#5e0018}
+.line{border-color:#800020;color:#800020}.line:hover,.line:focus-visible,.line:active{background:#800020;color:#fff}
+.text{border-color:transparent}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:48px;align-items:center;padding-top:56px;padding-bottom:88px}
+h1{font-size:clamp(36px,5vw,58px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.blue{color:#1f5fe0;text-decoration:underline;text-underline-offset:7px}.green{color:#147a3d}
+.hero p{margin:22px 0 30px;font-size:18px;color:#55524d;max-width:520px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btns button{padding:13px 32px}
+.hero img{width:100%;border-radius:16px;box-shadow:0 20px 40px #0000001f}
+.cta{border-top:1px solid #e8e3d6;padding:64px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px 56px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.02em}
+.cta p{color:#55524d;font-size:18px}
+footer{background:#e9e9e7;padding:56px 0 24px;color:#4c4c4c}
+.foot{display:flex;flex-wrap:wrap;gap:32px 80px}
+.foot>div:first-child{margin-right:auto;max-width:380px}
+.foot p{margin-top:14px}
+.foot nav{display:grid;align-content:start;justify-items:start;gap:6px}
+.foot nav button,.foot nav a{border:0;padding:0;font-weight:400;color:inherit;text-decoration:none}
+.copy{border-top:1px solid #d3d3d0;margin-top:40px;padding-top:18px;font-size:14px}
+.auth{max-width:400px;margin:40px auto 80px;display:grid;gap:14px;background:#fdfcf9;border:1px solid #e8e3d6;border-radius:24px;padding:32px;text-align:center}
+input,textarea{width:100%;background:#fdfcf9;border:1.5px solid #ddd8cb;border-radius:14px;padding:12px 16px}
+.google{display:flex;justify-content:center;align-items:center;gap:10px;padding:13px}.google img{width:20px}
+.link{border:0;padding:0;color:#1f5fe0;text-decoration:underline}
+.dash{padding-top:24px;padding-bottom:80px;min-height:70vh}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.bar h2{margin-right:auto}
+.on-tab{background:#151515;border-color:#151515;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.item{background:#fdfcf9;border:1px solid #e5e0d3;border-radius:20px;padding:22px;overflow-wrap:anywhere}
+.top{display:flex;gap:16px;align-items:center}
+.ico{flex:none;width:60px;height:60px;border-radius:16px;background:#f1ede2;display:grid;place-items:center;font-size:26px;font-weight:800}
+.ico img{width:36px;height:36px}
+.item h3{font-size:19px;line-height:1.3}.item p{color:#66625b;font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.acts>*{padding:7px 16px;font-size:14px;text-decoration:none;color:inherit}
+dialog{margin:auto;border:0;border-radius:22px;padding:26px;width:min(420px,92vw);background:#fdfcf9}
+dialog::backdrop{background:#0006}dialog form{display:grid;gap:12px}
+:focus-visible{outline:2px solid #1f5fe0;outline-offset:2px}
+@media(min-width:960px){.hero{grid-template-columns:9fr 11fr}.auth-row{grid-template-columns:1fr 420px}}
+.sec{border-top:1px solid #e8e3d6;padding-top:64px;padding-bottom:64px}
+.sec>p{color:#55524d;margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.cards>div{background:#fdfcf9;border:1px solid #e5e0d3;border-radius:20px;padding:24px}
+.cards h3{font-size:18px;margin-bottom:6px}.cards p{color:#66625b}
+details{border-bottom:1px solid #e5e0d3;padding:18px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:8px;color:#55524d}
+.band{background:#800020;color:#fff;padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.band button{background:#fff;color:#800020;border-color:#fff}
+.auth-row{display:grid;gap:48px;align-items:center;padding-top:40px;padding-bottom:80px}.auth{margin:0;max-width:none}
+.auth-row li{margin:10px 0 0 20px;color:#55524d}
+#nav{display:flex;gap:10px}
+.black{background:#111;border-color:#111;color:#fff}.black:hover{background:#333}
+#burger{display:none;border-radius:12px;padding:6px 14px;font-size:20px}
+@media(max-width:700px){#burger{display:block}#nav{display:none;width:100%;flex-direction:column;padding-bottom:16px}#nav.open{display:flex}}
+.faq{display:grid;gap:32px}@media(min-width:900px){.qs{grid-template-columns:1fr 1fr}}
+.faq>div:first-child p{color:#55524d;margin:12px 0 18px}
+.faq details{background:#fdfcf9;border:1px solid #e5e0d3;border-radius:16px;padding:0 22px;margin-bottom:12px}
+.faq summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:#800020}
+.faq [open] summary::after{content:"−"}
+.faq details p{margin:0;padding-bottom:18px}
+.faq{gap:24px}.qs{display:grid;gap:0 18px;align-items:start}
+.dash input[type=search]{border-radius:999px;padding:15px 24px}
+.band{background:#14284b;border:1px solid #2d4573;border-radius:28px;width:auto;margin:0 4vw 56px;padding:40px}
+.band p{color:#d5ddec;max-width:620px;margin-top:8px}
+.go,.band .go{background:#147a3d;border-color:#147a3d;color:#fff}.go:hover{background:#0f5f2f}
+#auth{padding:5px 14px;font-size:13px;align-self:center}
+.band .go{background:#fff;border-color:#fff;color:#14284b}.band .go:hover{background:#dbe5fb;border-color:#dbe5fb}
+.mock{background:#fff;border:1px solid #e5e0d3;border-radius:24px;padding:22px;box-shadow:0 20px 40px #00000014;min-width:0}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}.mh b{font-size:18px}
+.mh span{background:#800020;color:#fff;border-radius:999px;padding:5px 14px;font-size:13px}
+.ms{border:1px solid #ddd8cb;border-radius:999px;padding:9px 18px;margin:14px 0;color:#88847c;font-size:14px}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.mc{display:grid;grid-template-columns:44px 1fr;gap:10px 12px;align-items:center;border:1px solid #e5e0d3;border-radius:16px;padding:14px;background:#fdfcf9}
+.mc i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800}
+.mc b,.mc small{display:block}.mc small{color:#66625b}
+.mc em{grid-column:1/-1;display:flex;gap:8px;font-style:normal}.mc em span{border:1px solid #d9d5ca;border-radius:999px;padding:2px 14px;font-size:13px}
+.wide{grid-column:1/-1}
+.chain{width:36px;height:22px;justify-self:center;color:#111}
+header{position:sticky;top:0;z-index:5;background:#fbf7eae6;backdrop-filter:blur(10px);border-bottom:1px solid #ebe5d5}
+header .wrap{min-height:70px}
+#home>.hero{padding-top:80px;background-image:linear-gradient(#8000200a 1px,transparent 1px),linear-gradient(90deg,#8000200a 1px,transparent 1px);background-size:48px 48px}
+.mock{box-shadow:0 30px 70px #3c28141f}
+.mc{transition:.2s}.mc:hover,.item:hover{border-color:#111;transform:translateY(-2px)}
+.item{transition:.2s}
+@media(min-width:960px){#more .cta{grid-template-columns:2fr 3fr}.sec:not(.faq){display:grid;grid-template-columns:1fr 3fr;gap:0 48px;align-content:start}.sec:not(.faq)>h2{grid-column:1}.sec:not(.faq)>p{grid-column:1;grid-row:2}.sec:not(.faq)>.cards{grid-column:2;grid-row:1/span 3;margin-top:0}}
+.cards{gap:0;border-top:1px solid #d9d3c3;border-left:1px solid #d9d3c3}
+.cards>div{border:0;border-right:1px solid #d9d3c3;border-bottom:1px solid #d9d3c3;border-radius:0;background:#fdfcf9;padding:28px}
+button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#more .cta{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:center}
+.cta p{margin-top:14px}.art{width:100%;max-width:460px;justify-self:center}
+@media(min-width:900px){.flip .art{order:-1}}
+.fi{width:64px;height:64px;display:block;margin-bottom:14px}
+.fa{width:100%;max-width:240px;display:block;margin:0 auto 18px}
+.sec:not(.faq){display:block}
+.sec:not(.faq)>h2,.sec:not(.faq)>p{text-align:left}
+.sec:not(.faq)>.cards{margin-top:28px;border:0;gap:18px;grid-template-columns:1fr}
+@media(min-width:700px){.sec:not(.faq)>.cards{grid-template-columns:1fr 1fr}.sec:not(.faq)>.cards>div:last-child:nth-child(odd){grid-column:1/-1}}
+.sec:not(.faq)>.cards>div{border:1.5px solid #d9d3c3;border-radius:18px}
+#how>.cards>div{background:#f4ead0;border-color:#e3d3a6}
+.fa{max-width:150px;margin:0 0 14px}
+.logo{height:28px}
+.cards>div:has(>.fa){display:flex;align-items:center;gap:20px}
+.fa{flex:none;width:130px;margin:0}
+@media(max-width:480px){.fa{width:84px}.cards>div:has(>.fa){gap:12px}}
+@media(max-width:700px){#nav{position:absolute;top:100%;right:4vw;width:220px;margin-top:8px;padding:10px;gap:6px;background:#fff;border:1.5px solid #d9d3c3;border-radius:18px;box-shadow:0 16px 36px #0000001f;align-items:stretch}#nav button{width:100%;text-align:left;border-radius:12px}#nav #auth{align-self:stretch;text-align:center;padding:9px 14px}}
+.lead{margin-top:18px;color:#55524d;max-width:680px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:24px;max-width:780px}
+.pts>div{border:1.5px solid #d9d3c3;border-radius:16px;padding:18px;background:#fdfcf9}
+.pts h3{font-size:16px}.pts p{color:#66625b;font-size:14px}
+
+.view{display:block}
+.stack{display:grid;gap:10px;text-align:left;align-content:start}
+.overlay{position:fixed;inset:0;z-index:50;background:#0006;display:grid;place-items:center;padding:16px}
+.modal{background:#fdfcf9;border-radius:22px;padding:26px;width:min(560px,100%);max-height:90vh;overflow:auto;display:grid;gap:12px}
+.toast{position:fixed;top:84px;left:50%;translate:-50%;z-index:60;background:#111;color:#fff;border-radius:999px;padding:8px 20px;white-space:nowrap}
+.totop{position:fixed;right:20px;bottom:20px;background:#111;color:#fff}
+.on-tab:hover{background:#333}.error{color:#b00020;font-size:14px}
+.ico{position:relative}.ico input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}
+.group{margin-top:28px}.group>.grid{margin-top:12px}
+.pager{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.dragover{opacity:.6}
