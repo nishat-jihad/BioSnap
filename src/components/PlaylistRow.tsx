@@ -69,7 +69,7 @@ export default function PlaylistRow({ playlist, links, user, profile }: Playlist
           <button type="submit" className="solid">Save link</button>
         </form>
       )}
-      {isOpen && <div className="grid">{links.map(l => <LinkCard key={l.id} link={l} user={user} profile={profile} />)}{links.length === 0 && <p>This playlist is empty.</p>}</div>}
+      {isOpen && <div className="grid">{[...links].sort((x, y) => Number(y.pinned) - Number(x.pinned)).map(l => <LinkCard key={l.id} link={l} user={user} profile={profile} />)}{links.length === 0 && <p>This playlist is empty.</p>}</div>}
     </div>
   );
 }
