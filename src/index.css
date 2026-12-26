@@ -1,6 +1,6 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:#151515;background:linear-gradient(180deg,#fbf5e6,#fbfaf6 700px) #fbfaf6}
+body{font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;color:#151515;background:linear-gradient(180deg,#fdfbf5,#fdfdfb 700px) #fdfdfb}
 .wrap{width:100%;padding:0 4vw}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:80px;flex-wrap:wrap}
 .logo{height:34px}header .logo{margin-right:auto;cursor:pointer}
@@ -84,7 +84,7 @@ details{border-bottom:1px solid #e5e0d3;padding:18px 0}summary{cursor:pointer;fo
 .mc em{grid-column:1/-1;display:flex;gap:8px;font-style:normal}.mc em span{border:1px solid #d9d5ca;border-radius:999px;padding:2px 14px;font-size:13px}
 .wide{grid-column:1/-1}
 .chain{width:36px;height:22px;justify-self:center;color:#111}
-header{position:sticky;top:0;z-index:5;background:#fbf7eae6;backdrop-filter:blur(10px);border-bottom:1px solid #ebe5d5}
+header{position:sticky;top:0;z-index:5;background:#fdfcf8e6;backdrop-filter:blur(10px);border-bottom:1px solid #ebe5d5}
 header .wrap{min-height:70px}
 #home>.hero{padding-top:80px;background-image:linear-gradient(#8000200a 1px,transparent 1px),linear-gradient(90deg,#8000200a 1px,transparent 1px);background-size:48px 48px}
 .mock{box-shadow:0 30px 70px #3c28141f}
@@ -133,7 +133,6 @@ button:active{transform:scale(.97)}
 @media(max-width:700px){.logo{height:36px}}
 
 .name{flex:1;min-width:0;color:inherit;text-decoration:none}a.name:hover h3{color:#1f5fe0;text-decoration:underline}
-.pinned{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#800020;margin-bottom:8px}
 .copybtn{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;font-size:13px}
 .acts.row{flex-wrap:nowrap;gap:6px}
 .acts.row>*{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 13px;white-space:nowrap}
@@ -166,3 +165,6 @@ button:active{transform:scale(.97)}
 .playlist>.acts{padding:4px 14px 10px;margin-top:0;justify-content:flex-end}
 .playlist>.acts button{display:flex;align-items:center;gap:6px}
 .playlist>.grid,.playlist>form{padding:14px 8px 8px}
+
+header .logo,footer .logo{width:200px;height:auto}
+@media(max-width:700px){header .logo,footer .logo{width:150px}}
