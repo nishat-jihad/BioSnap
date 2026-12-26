@@ -4,6 +4,7 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Playlist, LinkItem, UserProfile } from '../types';
 import LinkCard from './LinkCard';
+import { ListMusic, Plus, Trash2 } from 'lucide-react';
 
 interface PlaylistRowProps {
   playlist: Playlist;
@@ -50,15 +51,19 @@ export default function PlaylistRow({ playlist, links, user, profile }: Playlist
   };
 
   return (
-    <div className="group">
-      <div className="bar">
-        <h2>{playlist.name} ({links.length})</h2>
-        <button onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>{isOpen ? 'Close' : 'Open'}</button>
-        <button onClick={() => setIsAdding(!isAdding)}>Add link</button>
-        <button onClick={deletePlaylist}>Delete playlist</button>
-      </div>
-      {isAdding && (
-        <form onSubmit={handleInlineAdd} className="item stack">
+    <div className="playlist">
+      <button className="ph" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>
+        <span><b>{playlist.name}</b><small>{links.length} {links.length === 1 ? 'link' : 'links'} · {isOpen ? 'click to hide' : 'click to view'}</small></span>
+        <i><ListMusic size={24} /></i>
+      </button>
+      {isOpen && (
+        <div className="acts">
+          <button onClick={() => setIsAdding(!isAdding)}><Plus size={16} /> Add link</button>
+          <button className="del" onClick={deletePlaylist}><Trash2 size={16} /> Delete playlist</button>
+        </div>
+      )}
+      {isOpen && isAdding && (
+        <form onSubmit={handleInlineAdd} className="stack">
           <input placeholder="Title" aria-label="Title" value={inlineLink.title} onChange={e => setInlineLink({ ...inlineLink, title: e.target.value })} />
           <input type="url" required placeholder="https://..." aria-label="Address" value={inlineLink.url} onChange={e => setInlineLink({ ...inlineLink, url: e.target.value })} />
           <button type="submit" className="solid">Save link</button>

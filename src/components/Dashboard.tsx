@@ -190,6 +190,7 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
         </>
       ))}
 
+      {show('Playlists') && playlists.length > 0 && <div className="group"><h2>My playlists</h2></div>}
       {show('Playlists') && playlists.map(p => (
         <PlaylistRow key={p.id} playlist={p} links={(profile.links || []).filter(l => l.playlistId === p.id)} user={user} profile={profile} />
       ))}

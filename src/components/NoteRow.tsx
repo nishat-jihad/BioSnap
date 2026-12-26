@@ -1,3 +1,5 @@
+import { Check, Copy, Pencil, Pin, PinOff, StickyNote, Trash2 } from 'lucide-react';
+import { Pin, Copy, Pencil, Trash2, StickyNote } from 'lucide-react';
 import React, { useState } from 'react';
 import { User } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
@@ -62,15 +64,18 @@ export default function NoteRow({ note, user, profile }: NoteRowProps) {
   }
 
   return (
-    <article className="item">
-      <h3>{note.title}</h3>
-      <p>{note.subtitle}</p>
-      <p style={{ whiteSpace: 'pre-wrap', marginTop: 10 }}>{note.content}</p>
+    <article className={note.pinned ? 'item note pinned' : 'item note'}>
+      {note.pinned && <span className="badge"><Pin size={12} fill="currentColor" /> Pinned</span>}
+      <div className="top">
+        <div className="ico"><StickyNote size={26} /></div>
+        <div className="name"><h3>{note.title}</h3><p>{note.subtitle}</p></div>
+        <button className="ib" onClick={handleCopy} title="Copy" aria-label="Copy">{copied ? <Check size={16} /> : <Copy size={16} />}</button>
+      </div>
+      <p className="body">{note.content}</p>
       <div className="acts">
-        <button onClick={handleCopy}>{copied ? 'Copied' : 'Copy'}</button>
-        <button onClick={togglePin}>{note.pinned ? 'Unpin' : 'Pin'}</button>
-        <button onClick={() => setIsEditing(true)}>Edit</button>
-        <button onClick={deleteNote}>Delete</button>
+        <button className="ib" onClick={togglePin} title={note.pinned ? 'Unpin' : 'Pin'} aria-label={note.pinned ? 'Unpin' : 'Pin'}>{note.pinned ? <PinOff size={16} /> : <Pin size={16} />}</button>
+        <button className="ib" onClick={() => setIsEditing(true)} title="Edit" aria-label="Edit"><Pencil size={16} /></button>
+        <button className="ib del" onClick={deleteNote} title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
       </div>
     </article>
   );
