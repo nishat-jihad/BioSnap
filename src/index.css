@@ -131,3 +131,38 @@ button:active{transform:scale(.97)}
 
 .logo{height:46px}
 @media(max-width:700px){.logo{height:36px}}
+
+.name{flex:1;min-width:0;color:inherit;text-decoration:none}a.name:hover h3{color:#1f5fe0;text-decoration:underline}
+.pinned{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#800020;margin-bottom:8px}
+.copybtn{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:4px 11px;font-size:13px}
+.acts.row{flex-wrap:nowrap;gap:6px}
+.acts.row>*{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 13px;white-space:nowrap}
+.acts.row>.open{background:#1f5fe0;border-color:#1f5fe0;color:#fff}
+.del{color:#b00020}.acts.row>.del:last-child:not(:first-child){margin-left:auto}
+.note .body{white-space:pre-wrap;background:#f6f1e3;border-radius:12px;padding:12px 14px;margin-top:14px;max-height:150px;overflow:auto;font-size:15px}
+.playlist{border:1.5px solid #d9d3c3;border-radius:20px;background:#fdfcf9;margin-top:16px}
+.plhead{width:100%;border:0;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:16px 20px}
+.plhead b{display:block;font-size:19px}.plhead small{color:#66625b;font-weight:400}
+.plicon{flex:none;width:50px;height:50px;border-radius:14px;background:#f4ead0;color:#800020;display:grid;place-items:center}
+.plbody{padding:0 18px 18px}.plbody>.grid,.plbody>.item{margin-top:14px}
+@media(max-width:420px){.acts.row>*{padding:6px 9px;font-size:13px}.acts.row svg{width:13px}.item{padding:16px}}
+
+.dash .item{position:relative}
+.dash .name{flex:1;min-width:0;color:inherit;text-decoration:none}a.name:hover h3{color:#1f5fe0;text-decoration:underline}
+.dash .acts{flex-wrap:nowrap;align-items:center}
+.dash .ib{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%}
+.dash .acts .open{background:#1f5fe0;border-color:#1f5fe0;color:#fff;margin-right:auto;padding:7px 24px}
+.dash .del{color:#b00020}.dash .del:hover{background:#fdecee;border-color:#b00020}
+.dash .item.pinned{border:1.5px solid #1f5fe0}
+.badge{position:absolute;top:-10px;left:18px;display:flex;align-items:center;gap:4px;background:#1f5fe0;color:#fff;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
+.dash .note{background:#fff8e1;border-color:#eedca0;display:flex;flex-direction:column}
+.dash .note .ico{background:#f6e5a8}
+.dash .note .body{white-space:pre-wrap;margin-top:14px;max-height:160px;overflow:auto;color:#33312c}
+.dash .note .acts{justify-content:flex-end;margin-top:auto;padding-top:14px}
+.playlist{border:1.5px solid #d9d3c3;border-radius:20px;background:#fdfcf9;padding:8px;margin-top:14px}
+.dash .playlist .ph{width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;border:0;border-radius:14px;text-align:left;padding:12px 14px}
+.ph b{display:block;font-size:19px}.ph small{color:#66625b;font-weight:400}
+.ph i{flex:none;width:48px;height:48px;border-radius:14px;background:#e6edfd;color:#1f5fe0;display:grid;place-items:center}
+.playlist>.acts{padding:4px 14px 10px;margin-top:0;justify-content:flex-end}
+.playlist>.acts button{display:flex;align-items:center;gap:6px}
+.playlist>.grid,.playlist>form{padding:14px 8px 8px}
