@@ -18,4 +18,7 @@
     <priority>0.7</priority>
   </url>
 
+  <url><loc>https://bio-snap.vercel.app/about</loc></url>
+  <url><loc>https://bio-snap.vercel.app/privacy</loc></url>
+  <url><loc>https://bio-snap.vercel.app/contact</loc></url>
 </urlset>

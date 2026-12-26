@@ -7,7 +7,7 @@ import LinkCard from './LinkCard';
 import NoteRow from './NoteRow';
 import PlaylistRow from './PlaylistRow';
 
-const LINKS_PER_PAGE = 8;
+const LINKS_PER_PAGE = 9;
 
 export default function Dashboard({ user, profile }: { user: User; profile: UserProfile }) {
   const [activeForm, setActiveForm] = useState<'link' | 'playlist' | 'note' | null>(null);
@@ -182,9 +182,11 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
           {displayLinks.length === 0 && <p>No links yet. Press “Add link” to save your first one.</p>}
           {totalPages > 1 && (
             <nav className="pager" aria-label="Pages">
-              <button disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>Previous</button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map(n => <button key={n} className={currentPage === n ? 'on-tab' : ''} onClick={() => setCurrentPage(n)}>{n}</button>)}
-              <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>Next</button>
+              <button disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)} aria-label="Previous page">‹</button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1)
+                .filter(n => n === 1 || n === totalPages || Math.abs(n - currentPage) <= 1)
+                .map((n, i, list) => <React.Fragment key={n}>{i > 0 && n - list[i - 1] > 1 && <span>…</span>}<button className={currentPage === n ? 'on-tab' : ''} onClick={() => setCurrentPage(n)}>{n}</button></React.Fragment>)}
+              <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)} aria-label="Next page">›</button>
             </nav>
           )}
         </>

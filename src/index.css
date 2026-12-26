@@ -168,3 +168,39 @@ button:active{transform:scale(.97)}
 
 header .logo,footer .logo{width:200px;height:auto}
 @media(max-width:700px){header .logo,footer .logo{width:150px}}
+
+.loader{min-height:100vh;display:grid;place-items:center}.loader img{width:200px;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.35;transform:scale(.96)}}
+
+.pager{align-items:center;gap:6px}
+.pager button{min-width:34px;height:34px;padding:0 8px;font-size:14px;display:grid;place-items:center}
+.pager button:disabled{opacity:.35;cursor:default}
+
+.auth-row,.auth{grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.auth-row{grid-template-columns:minmax(0,1fr) 420px}}
+@media(max-width:959px){.auth-row>form{order:-1;width:100%;max-width:440px;margin:0 auto}}
+@media(max-width:700px){
+.auth-row{gap:36px;padding:20px 4px 48px}
+.auth{padding:22px 18px;border-radius:20px}
+.auth-row h1{font-size:30px}.auth-row .lead{font-size:15px}
+.auth button{width:100%}.auth .link{width:auto}
+.pts{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+
+.page{max-width:980px;margin:0 auto;padding:48px 20px 80px}
+.page h1{font-size:clamp(32px,5vw,48px)}.page h2{font-size:24px;margin-bottom:8px}
+.page p,.page li{color:#55524d}
+.intro{display:grid;gap:32px;align-items:center;margin-bottom:40px}
+.intro p{margin-top:14px;font-size:18px}
+.intro svg{width:100%;max-width:260px;justify-self:center}
+@media(min-width:760px){.intro{grid-template-columns:1fr 280px}}
+.box{background:#fff;border:1.5px solid #dcdee3;border-radius:20px;padding:26px;margin-top:16px}
+.box ul{padding-left:20px;margin-top:8px}
+.box.promise{background:#14284b;border-color:#14284b}.box.promise h2{color:#fff}.box.promise p{color:#d5ddec}
+.two{display:grid;gap:0 16px}@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.portrait{width:260px;height:260px;border-radius:50%;object-fit:cover;justify-self:center;border:6px solid #fff;outline:3px solid #800020;outline-offset:6px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.facts span{border:1.5px solid #dcdee3;border-radius:999px;padding:4px 14px;background:#fff;font-size:14px}
+.cform{display:grid;gap:12px;align-content:start}
+.cform select{font:inherit;border:1.5px solid #dcdee3;border-radius:14px;padding:12px 16px;background:#fff}
+.page a{color:#1f5fe0;overflow-wrap:anywhere}
