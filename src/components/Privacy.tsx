@@ -28,7 +28,7 @@ export default function Privacy({ onContact }: { onContact: () => void }) {
       </div>
       <div className="box">
         <h2>Who can see it</h2>
-        <p>Database rules allow each signed-in user to read and change only their own data. As the site owner I can technically access the database to maintain it, and it is not end-to-end encrypted, so please don’t keep passwords or bank details in notes.</p>
+        <p>Database rules allow each signed-in user to read and change only their own data. Pages you create with “Share page” are different: anyone who has the link can see them until you delete them. As the site owner I can technically access the database to maintain it, and it is not end-to-end encrypted, so please don’t keep passwords or bank details in notes.</p>
       </div>
       <div className="box">
         <h2>Other services we use</h2>

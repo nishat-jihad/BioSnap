@@ -4,6 +4,7 @@ import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { UserProfile, LinkItem, Playlist, NoteItem } from '../types';
 import LinkCard from './LinkCard';
+import { goTo } from '../lib/share';
 import NoteRow from './NoteRow';
 import PlaylistRow from './PlaylistRow';
 
@@ -21,6 +22,14 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
   const [filter, setFilter] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
   const [toast, setToast] = useState<{ msg: string; type: 'info' | 'success' } | null>(null);
+
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia('(max-width: 700px)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 700px)');
+    const update = () => setIsPhone(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   const showToast = (msg: string, type: 'info' | 'success' = 'success') => {
     setToast({ msg, type });
@@ -104,6 +113,19 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
   const totalPages = Math.max(1, Math.ceil(displayLinks.length / LINKS_PER_PAGE));
   const pagedLinks = displayLinks.slice((currentPage - 1) * LINKS_PER_PAGE, currentPage * LINKS_PER_PAGE);
 
+  // Phone shows at most 9 numbers; PC shows all of them
+  const all = Array.from({ length: totalPages }, (_, i) => i + 1);
+  let pageNumbers = all;
+  if (isPhone && totalPages > 9) {
+    if (currentPage <= 5) pageNumbers = [...all.slice(0, 8), totalPages];
+    else if (currentPage >= totalPages - 4) pageNumbers = [1, ...all.slice(-8)];
+    else pageNumbers = [1, ...all.slice(currentPage - 4, currentPage + 2), totalPages];
+  }
+
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
   const handleDragStart = (id: string) => setDraggedId(id);
   const handleDragOver = (e: React.DragEvent, id: string) => { e.preventDefault(); setDragOverId(id); };
   const handleDrop = async (targetId: string) => {
@@ -131,6 +153,7 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
         <button className="solid" onClick={() => setActiveForm('link')}>Add link</button>
         <button onClick={() => setActiveForm('note')}>Add note</button>
         <button onClick={() => setActiveForm('playlist')}>New playlist</button>
+        <button className="line" onClick={() => goTo('/share')}>Share page</button>
       </div>
       <p>Everything you have saved is here. Add something new, filter by type, or search to jump straight to it.</p><br />
       <input type="search" placeholder="Search by title, subtitle or address" aria-label="Search" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
@@ -183,9 +206,7 @@ export default function Dashboard({ user, profile }: { user: User; profile: User
           {totalPages > 1 && (
             <nav className="pager" aria-label="Pages">
               <button disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)} aria-label="Previous page">‹</button>
-              {Array.from({ length: totalPages }, (_, i) => i + 1)
-                .filter(n => n === 1 || n === totalPages || Math.abs(n - currentPage) <= 1)
-                .map((n, i, list) => <React.Fragment key={n}>{i > 0 && n - list[i - 1] > 1 && <span>…</span>}<button className={currentPage === n ? 'on-tab' : ''} onClick={() => setCurrentPage(n)}>{n}</button></React.Fragment>)}
+              {pageNumbers.map((n, i) => <React.Fragment key={n}>{i > 0 && n - pageNumbers[i - 1] > 1 && <span>…</span>}<button className={currentPage === n ? 'on-tab' : ''} onClick={() => setCurrentPage(n)}>{n}</button></React.Fragment>)}
               <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)} aria-label="Next page">›</button>
             </nav>
           )}

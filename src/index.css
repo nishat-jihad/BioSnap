@@ -204,3 +204,22 @@ header .logo,footer .logo{width:200px;height:auto}
 .cform{display:grid;gap:12px;align-content:start}
 .cform select{font:inherit;border:1.5px solid #dcdee3;border-radius:14px;padding:12px 16px;background:#fff}
 .page a{color:#1f5fe0;overflow-wrap:anywhere}
+
+.pager{gap:2px;margin-left:-3vw;margin-right:-3vw}
+.pager button{min-width:28px;width:auto;height:28px;padding:0 4px;font-size:13px}
+.pager span{width:12px;text-align:center}
+
+.title{display:flex;align-items:center;gap:8px;min-width:0}
+.dash .title .name{flex:0 1 auto}.title h3{min-width:0}
+.cpy{flex:none;width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:50%}
+.modal.confirm{width:min(380px,100%)}
+.confirm>div{display:flex;justify-content:flex-end;gap:10px}
+
+.page.narrow{max-width:680px}.page.narrow h1{margin:14px 0 8px;font-size:32px;overflow-wrap:anywhere}
+.page.narrow .box h2{font-size:19px;margin:0}
+.row{display:flex;align-items:center;gap:6px;border-bottom:1px solid #e6e7ea;padding-bottom:8px}
+.row span{flex:1;min-width:0}.row b,.row small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row button,.facts button{padding:4px 12px;font-size:13px}
+.choices{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-height:320px;overflow:auto}
+.cform{grid-template-columns:minmax(0,1fr)}
+button:disabled{opacity:.45;cursor:default}

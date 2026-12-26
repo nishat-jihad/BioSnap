@@ -1,6 +1,6 @@
 import { Check, Copy, Pencil, Pin, PinOff, Trash2 } from 'lucide-react';
-import { Pin, Copy, Pencil, Trash2, ExternalLink } from 'lucide-react';
 import React, { useState } from 'react';
+import ConfirmDelete from './ConfirmDelete';
 import { User } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
@@ -23,6 +23,7 @@ function getFaviconUrl(url: string): string {
 
 export default function LinkCard({ link, user, profile }: LinkCardProps) {
   const [copied, setCopied] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [faviconError, setFaviconError] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({ title: link.title, subtitle: link.subtitle || '', url: link.url });
@@ -80,15 +81,15 @@ export default function LinkCard({ link, user, profile }: LinkCardProps) {
           {faviconUrl && !faviconError ? <img src={faviconUrl} alt="" onError={() => setFaviconError(true)} /> : (link.title || '?')[0].toUpperCase()}
           <input type="color" value={link.color} onChange={ev => changeColor(ev.target.value)} title="Change color" />
         </div>
-        <a className="name" href={link.url} target="_blank" rel="noopener noreferrer"><h3>{link.title}</h3><p>{link.subtitle}</p></a>
-        <button className="ib" onClick={handleCopy} title="Copy" aria-label="Copy">{copied ? <Check size={16} /> : <Copy size={16} />}</button>
+        <div className="name"><div className="title"><a className="name" href={link.url} target="_blank" rel="noopener noreferrer"><h3>{link.title}</h3></a><button className="cpy" onClick={handleCopy} title="Copy" aria-label="Copy">{copied ? <Check size={13} /> : <Copy size={13} />}</button></div><p>{link.subtitle}</p></div>
       </div>
       <div className="acts">
         <a className="btn open" href={link.url} target="_blank" rel="noopener noreferrer">Open</a>
         <button className="ib" onClick={togglePin} title={link.pinned ? 'Unpin' : 'Pin'} aria-label={link.pinned ? 'Unpin' : 'Pin'}>{link.pinned ? <PinOff size={16} /> : <Pin size={16} />}</button>
         <button className="ib" onClick={() => setIsEditing(true)} title="Edit" aria-label="Edit"><Pencil size={16} /></button>
-        <button className="ib del" onClick={deleteLink} title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
+        <button className="ib del" onClick={() => setAsking(true)} title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
       </div>
+      {asking && <ConfirmDelete text={`Delete the link “${link.title}”?`} onCancel={() => setAsking(false)} onConfirm={() => { setAsking(false); deleteLink(); }} />}
     </article>
   );
 }

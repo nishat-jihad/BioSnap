@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import ConfirmDelete from './ConfirmDelete';
 import { User } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { Playlist, LinkItem, UserProfile } from '../types';
 import LinkCard from './LinkCard';
+import { goTo } from '../lib/share';
 import { ListMusic, Plus, Trash2 } from 'lucide-react';
 
 interface PlaylistRowProps {
@@ -15,6 +17,7 @@ interface PlaylistRowProps {
 
 export default function PlaylistRow({ playlist, links, user, profile }: PlaylistRowProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [inlineLink, setInlineLink] = useState({ title: '', url: '' });
 
@@ -59,7 +62,8 @@ export default function PlaylistRow({ playlist, links, user, profile }: Playlist
       {isOpen && (
         <div className="acts">
           <button onClick={() => setIsAdding(!isAdding)}><Plus size={16} /> Add link</button>
-          <button className="del" onClick={deletePlaylist}><Trash2 size={16} /> Delete playlist</button>
+          <button onClick={() => goTo(`/share?playlist=${playlist.id}`)}>Share</button>
+          <button className="del" onClick={() => setAsking(true)}><Trash2 size={16} /> Delete playlist</button>
         </div>
       )}
       {isOpen && isAdding && (
@@ -70,6 +74,7 @@ export default function PlaylistRow({ playlist, links, user, profile }: Playlist
         </form>
       )}
       {isOpen && <div className="grid">{[...links].sort((x, y) => Number(y.pinned) - Number(x.pinned)).map(l => <LinkCard key={l.id} link={l} user={user} profile={profile} />)}{links.length === 0 && <p>This playlist is empty.</p>}</div>}
+      {asking && <ConfirmDelete text={`Delete the playlist “${playlist.name}”? Its links will move to your main list.`} onCancel={() => setAsking(false)} onConfirm={() => { setAsking(false); deletePlaylist(); }} />}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { Check, Copy, Pencil, Pin, PinOff, StickyNote, Trash2 } from 'lucide-react';
-import { Pin, Copy, Pencil, Trash2, StickyNote } from 'lucide-react';
 import React, { useState } from 'react';
+import ConfirmDelete from './ConfirmDelete';
 import { User } from 'firebase/auth';
 import { doc, updateDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
@@ -14,6 +14,7 @@ interface NoteRowProps {
 
 export default function NoteRow({ note, user, profile }: NoteRowProps) {
   const [copied, setCopied] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editData, setEditData] = useState({
     title: note.title,
@@ -68,15 +69,15 @@ export default function NoteRow({ note, user, profile }: NoteRowProps) {
       {note.pinned && <span className="badge"><Pin size={12} fill="currentColor" /> Pinned</span>}
       <div className="top">
         <div className="ico"><StickyNote size={26} /></div>
-        <div className="name"><h3>{note.title}</h3><p>{note.subtitle}</p></div>
-        <button className="ib" onClick={handleCopy} title="Copy" aria-label="Copy">{copied ? <Check size={16} /> : <Copy size={16} />}</button>
+        <div className="name"><div className="title"><h3>{note.title}</h3><button className="cpy" onClick={handleCopy} title="Copy" aria-label="Copy">{copied ? <Check size={13} /> : <Copy size={13} />}</button></div><p>{note.subtitle}</p></div>
       </div>
       <p className="body">{note.content}</p>
       <div className="acts">
         <button className="ib" onClick={togglePin} title={note.pinned ? 'Unpin' : 'Pin'} aria-label={note.pinned ? 'Unpin' : 'Pin'}>{note.pinned ? <PinOff size={16} /> : <Pin size={16} />}</button>
         <button className="ib" onClick={() => setIsEditing(true)} title="Edit" aria-label="Edit"><Pencil size={16} /></button>
-        <button className="ib del" onClick={deleteNote} title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
+        <button className="ib del" onClick={() => setAsking(true)} title="Delete" aria-label="Delete"><Trash2 size={16} /></button>
       </div>
+      {asking && <ConfirmDelete text={`Delete the note “${note.title}”?`} onCancel={() => setAsking(false)} onConfirm={() => { setAsking(false); deleteNote(); }} />}
     </article>
   );
 }

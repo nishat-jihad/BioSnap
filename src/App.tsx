@@ -11,6 +11,8 @@ import Navbar from './components/Navbar';
 import About from './components/About';
 import Privacy from './components/Privacy';
 import Contact from './components/Contact';
+import PublicShare from './components/PublicShare';
+import ShareBuilder from './components/ShareBuilder';
 import { Analytics } from '@vercel/analytics/react';
 
 if (typeof window !== "undefined") {
@@ -57,6 +59,8 @@ export default function App() {
 
   // Same screen rules as before
   const renderMain = () => {
+    if (path.startsWith('/s/')) return <PublicShare key={path} id={path.split('/')[2]} />;
+    if (path === '/share' && user && profile) return <ShareBuilder user={user} profile={profile} />;
     if (path === '/about') return <About onContact={openContact} />;
     if (path === '/privacy') return <Privacy onContact={openContact} />;
     if (path === '/contact') return <Contact />;
